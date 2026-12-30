@@ -1,0 +1,135 @@
+@font-face { font-family: "Unbounded"; src: url("fonts/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+/* Change the site's colours here. */
+:root {
+  --black: #232429;
+  --blue: #a9d0f5;
+  --orange: #ffbf91;
+  --white: #fffaf5;
+  --spring: cubic-bezier(.3, 1.9, .5, 1);
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  color-scheme: dark;
+  background: var(--black);
+  color: var(--white);
+  font: 1.0625rem/1.55 "Figtree", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, button, .pill, #links a { font-family: "Unbounded", system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+/* ---------- Header ---------- */
+header {
+  position: relative;
+  min-height: min(100svh, 860px);
+  padding: clamp(2rem, 6vw, 4.5rem) max(5vw, 16px) 9rem;
+  background: var(--black);
+  overflow: hidden;
+}
+#bubbles { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.hello { position: relative; max-width: 1240px; margin: 0 auto; pointer-events: none; }
+.hello a, h1 span span { pointer-events: auto; }
+h1 { font-size: clamp(2.6rem, 15vw, 8.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; }
+h1 .word { display: block; white-space: nowrap; width: max-content; }
+h1 .letter { display: inline-block; transform-origin: 50% 90%; transition: transform .45s var(--spring); cursor: default; }
+h1 .letter:hover { transform: scale(1.12, .8); transition-duration: .1s; }
+h1 .letter { animation: plop .7s var(--spring) backwards; animation-delay: calc(var(--i) * 45ms); }
+@keyframes plop { from { transform: translateY(35%) scale(.7, 1.25); } }
+#intro { width: fit-content; max-width: 25em; margin-top: 1.5rem; font-size: clamp(1.125rem, 2.2vw, 1.35rem); line-height: 1.45; }
+
+.pill, button, #links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: .7rem 1.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--orange);
+  color: var(--black);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .4s var(--spring);
+}
+.pill:hover, button:hover, #links a:hover { transform: scale(1.06, .94); }
+.pill:active, button:active, #links a:active { transform: scale(.92, 1.06); transition-duration: .08s; }
+#see-projects { margin-top: 1.75rem; }
+#score {
+  position: absolute; right: max(5vw, 16px); bottom: 7.5rem;
+  padding: .35rem 1rem; border-radius: 99px;
+  background: var(--blue); color: var(--black); font-weight: 600; pointer-events: none;
+}
+#score.bump { animation: bump .4s var(--spring); }
+@keyframes bump { 40% { transform: scale(1.2, .85); } }
+
+/* ---------- Foam edge between sections (circles added by script.js) ---------- */
+.foam { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; }
+.foam i {
+  position: absolute; aspect-ratio: 1; border-radius: 50%;
+  background: var(--band);
+  translate: -50% -50%;
+  animation: bob 5s ease-in-out infinite alternate;
+}
+@keyframes bob { from { transform: translateY(-6%); } to { transform: translateY(9%); } }
+
+/* ---------- Projects ---------- */
+main, footer { position: relative; padding: clamp(5rem, 11vw, 8rem) max(5vw, 16px); background: var(--band); overflow-x: clip; }
+main { --band: var(--blue); color: var(--black); padding-bottom: clamp(9rem, 17vw, 14rem); }
+main > h2, #project-list, footer > h2, #links { position: relative; max-width: 1240px; margin-inline: auto; }
+h2 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+
+article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+article + article { margin-top: clamp(3.5rem, 8vw, 6rem); }
+h3 { font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.info p { margin-top: .75rem; }
+.info a { display: inline-block; margin-top: 1rem; color: inherit; font-weight: 600; text-underline-offset: .2em; }
+.made-with { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.made-with li { padding: .2rem .85rem; border-radius: 99px; background: var(--black); color: var(--white); font-size: .9375rem; font-weight: 600; }
+
+.stage {
+  position: relative; aspect-ratio: 16 / 10; min-height: 340px; width: 100%;
+  border-radius: 36px; overflow: hidden;
+  background: radial-gradient(circle, #45474f 2px, transparent 2.5px) center / 26px 26px var(--black);
+}
+.stage img, .stage video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.stage iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--black);
+  animation: grow .75s cubic-bezier(.6, 0, .2, 1);
+}
+.stage iframe.closing { clip-path: circle(0 at 50% 50%); transition: clip-path .4s ease-in; }
+.stage iframe { clip-path: circle(100% at 50% 50%); }
+@keyframes grow { from { clip-path: circle(66px at 50% 50%); } }
+
+/* The Run button is a bubble */
+.run {
+  position: absolute; left: 50%; top: 50%; width: 136px; height: 136px; margin: -68px;
+  justify-content: center; padding: 0; font-size: 1.35rem;
+  box-shadow: inset -10px -12px 0 #f2a56f, inset 8px 9px 0 #ffdfc7;
+  animation: wobble 3.2s ease-in-out infinite;
+}
+@keyframes wobble {
+  0%, 100% { border-radius: 50% 50% 50% 50%; }
+  25% { border-radius: 56% 44% 52% 48% / 48% 54% 46% 52%; }
+  50% { border-radius: 47% 53% 45% 55% / 55% 46% 54% 45%; }
+  75% { border-radius: 52% 48% 57% 43% / 46% 52% 48% 54%; }
+}
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; min-height: 48px; margin-top: 1rem; }
+.controls button + button { background: var(--black); color: var(--white); }
+
+/* ---------- Contact ---------- */
+footer { --band: var(--orange); color: var(--black); padding-block: clamp(3rem, 6vw, 5rem); }
+#links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+#links a { background: var(--black); color: var(--white); }
+main :focus-visible, footer :focus-visible { outline-color: var(--black); }
+.stage :focus-visible { outline-color: var(--white); }
+
+@media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } .stage { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
