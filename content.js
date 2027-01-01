@@ -18,13 +18,22 @@ const me = {
 // ---------- Your projects ----------
 // To add one, copy a whole { ... } block, paste it at the top of the list,
 // and change the text. The site shows them in this order.
+// Anything you leave as "" or [] won't show up.
 const projects = [
   {
-    title: "Bubble Life",
-    about: "Example project, here to show how the Run button works. It's Conway's Game of Life with bubbles for cells. Replace it with your own.",
-    madeWith: ["JavaScript", "Canvas"],
-    run: "projects/example-life/index.html",  // the page that opens when someone presses Run
-    preview: "",   // optional: a screenshot (.png, .jpg, .gif) or a video (.mp4)
-    code: "",      // optional: link to the code on GitHub
+    title: "Canada Crossing",
+    finished: "November 2025, updated January 2027",
+    madeFor: "COMP 1405 at Carleton University",
+    about: "A text adventure where you lead five tourists on a winter road trip across Canada. You pick the route, buy supplies and try to reach the far side of the country with at least one tourist alive.",
+    highlights: [
+      "11 destinations connected like a real map, with distances worked out from their coordinates",
+      "Random events that use up your supplies, and tourists who die when you run out",
+      "My own square root function, built with a binary search because the math module wasn't allowed",
+    ],
+    madeWith: ["Python", "Pygame"],
+    run: "projects/canada-crossing/index.html",  // the page that opens when someone presses Run
+    caption: "Quick start skips the setup and puts you straight on the road.",   // shows under the picture
+    preview: "projects/canada-crossing/preview.png",   // a screenshot (.png, .jpg, .gif) or a video (.mp4)
+    code: "https://github.com/londyn-brohman/londyn-brohman.github.io/blob/main/projects/canada-crossing/game.py",
   },
 ];

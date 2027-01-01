@@ -56,6 +56,7 @@ for (const foam of document.querySelectorAll(".foam")) {
 // ---------- Projects ----------
 function showPreview(stage, controls, project) {
   stage.replaceChildren();
+  stage.classList.remove("running");
   controls.replaceChildren();
 
   if (project.preview) {
@@ -82,6 +83,7 @@ function runProject(stage, controls, project) {
   frame.allow = "fullscreen";
   frame.onload = () => frame.focus();   // so keyboard controls work right away
   stage.append(frame);
+  stage.classList.add("running");
   stage.querySelector(".run").disabled = true;
 
   const stop = make("button", "Stop");
@@ -106,7 +108,15 @@ for (const project of projects) {
   const article = make("article");
 
   const info = make("div", "", "info");
-  info.append(make("h3", project.title), make("p", project.about));
+  info.append(make("h3", project.title));
+  if (project.finished) info.append(make("p", "Finished " + project.finished, "finished"));
+  if (project.madeFor) info.append(make("p", "Made for " + project.madeFor, "made-for"));
+  info.append(make("p", project.about));
+  if (project.highlights && project.highlights.length) {
+    const list = make("ul", "", "highlights");
+    for (const point of project.highlights) list.append(make("li", point));
+    info.append(list);
+  }
   const tools = make("ul", "", "made-with");
   for (const tool of project.madeWith || []) tools.append(make("li", tool));
   info.append(tools);
@@ -117,7 +127,9 @@ for (const project of projects) {
     const stage = make("div", "", "stage");
     const controls = make("div", "", "controls");
     const right = make("div");
-    right.append(stage, controls);
+    right.append(stage);
+    if (project.caption) right.append(make("p", project.caption, "caption"));
+    right.append(controls);
     showPreview(stage, controls, project);
     article.append(right);
   }
